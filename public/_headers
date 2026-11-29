@@ -19,3 +19,6 @@
 
 /analytics.js
   Cache-Control: public, max-age=3600
+
+/fonts/inter-latin.woff2
+  Cache-Control: public, max-age=86400
