@@ -38,7 +38,7 @@ export async function onRequest({request,env}){
  if(!request.headers.get('content-type')?.toLowerCase().startsWith('application/json'))return json({ok:false,message:'Formato non valido.'},415);
  let data;try{data=await readBody(request)}catch{return json({ok:false,message:'Richiesta non valida o troppo grande.'},400)}
  if(!data||typeof data!=='object'||Array.isArray(data))return json({ok:false,message:'Richiesta non valida.'},400);
- if(!Object.hasOwn(OFFERS,data.product)||typeof data.name!=='string'||data.name.trim().length<2||data.name.length>100||/[\u0000-\u001f\u007f]/.test(data.name)||typeof data.phone!=='string'||!/^[+()\d .-]{7,25}$/.test(data.phone)||data.phone.replace(/\D/g,'').length<7||(data.requestCallback!==true&&data.consent!==true)||data.website)return json({ok:false,message:'Controlla nome e telefono prima di riprovare.'},400);
+ if(!Object.hasOwn(OFFERS,data.product)||typeof data.name!=='string'||data.name.trim().length<2||data.name.length>100||/[\u0000-\u001f\u007f]/.test(data.name)||typeof data.phone!=='string'||!/^[+()\d .-]{7,25}$/.test(data.phone)||data.phone.replace(/\D/g,'').length<7||data.consent!==true||data.website)return json({ok:false,message:'Controlla nome, telefono e consenso prima di riprovare.'},400);
  if(!active(env))return json({ok:false,message:'Il servizio di ricontatto non è ancora attivo. Nessun dato è stato inviato.'},503);
  const ip=request.headers.get('CF-Connecting-IP');if(!ip)return json({ok:false,message:'Dati tecnici mancanti. Riprova dal sito pubblicato.'},400);
  const payload=new URLSearchParams({token:env.WEBVORK_TOKEN.trim(),offer_id:String(OFFERS[data.product]),name:data.name.trim(),phone:data.phone.trim(),country:'IT',lang:'it',ip});
