@@ -31,7 +31,7 @@
 .blogcover--prodotti .blog-confronto-x,
 .blog-figure .blog-confronto-x {
   color: #37533e;
-  font: 31px/1 Georgia, serif;
+  font: 31px/1 var(--site-font);
 }
 .blog-figure {
   margin: 0 0 2rem;
