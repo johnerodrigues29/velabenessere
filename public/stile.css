@@ -144,7 +144,7 @@ body.menu-open header{transform:none}
 /* Informativa del modulo e conferma del ricontatto. */
 .ordermodule .privacy-notice {
   margin: 16px 0;
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.55;
 }
 .privacy-notice a {
