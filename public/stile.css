@@ -162,3 +162,6 @@ body.menu-open header{transform:none}
   background: #edf5ec;
 }
 #success .checkmark { margin-inline: auto; }
+
+/* Packshot ufficiale con fondo bianco sui riquadri del sito. */
+.stomatica-packshot { mix-blend-mode: multiply; }
